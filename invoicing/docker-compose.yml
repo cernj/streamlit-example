@@ -1,0 +1,28 @@
+# Self-hosted setup: the app plus PostgreSQL. Set POSTGRES_PASSWORD in a .env file next to this one.
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:3000:3000" # local only; put a reverse proxy with HTTPS or Tailscale in front for remote access
+    environment:
+      DATABASE_URL: postgres://invoicing:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}@db:5432/invoicing
+    depends_on:
+      db:
+        condition: service_healthy
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: invoicing
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+      POSTGRES_DB: invoicing
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U invoicing"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+volumes:
+  pgdata:
