@@ -13,7 +13,7 @@ export default async function LoginPage() {
   return (
     <main className="mx-auto flex min-h-dvh max-w-sm flex-col justify-center px-4">
       <h1 className="mb-1 text-2xl font-semibold tracking-tight">Fakturace</h1>
-      <p className="mb-6 text-sm text-muted">{s.companyName || 'Přihlášení'}</p>
+      <p className="mb-6 text-sm text-muted">Přihlášení</p>
       <ActionForm action={loginAction} className="card space-y-4">
         <div>
           <label className="label" htmlFor="password">Heslo</label>
