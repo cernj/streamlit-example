@@ -14,7 +14,8 @@ async function create(): Promise<Db> {
     const { default: postgres } = await import('postgres');
     const { drizzle } = await import('drizzle-orm/postgres-js');
     const { migrate } = await import('drizzle-orm/postgres-js/migrator');
-    const client = postgres(url, { max: 5, onnotice: () => {} });
+    // prepare: false keeps the client compatible with pooled connections (PgBouncer, Neon pooler).
+    const client = postgres(url, { max: 5, prepare: false, onnotice: () => {} });
     const db = drizzle(client, { schema });
     await migrate(db, { migrationsFolder });
     return db as unknown as Db;

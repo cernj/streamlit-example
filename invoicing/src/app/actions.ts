@@ -34,6 +34,9 @@ async function run(fn: () => Promise<void>): Promise<ActionState> {
 export async function setupAction(_: ActionState, fd: FormData): Promise<ActionState> {
   const s = await svc.getSettings();
   if (s.passwordHash) redirect('/login');
+  // On a public host, SETUP_TOKEN stops a stranger from claiming the app before the owner does.
+  const setupToken = process.env.SETUP_TOKEN;
+  if (setupToken && String(fd.get('setupToken') ?? '').trim() !== setupToken) return { error: 'Nesprávný instalační kód.' };
   const password = String(fd.get('password') ?? '');
   if (password.length < 10) return { error: 'Heslo musí mít alespoň 10 znaků.' };
   if (password !== String(fd.get('password2') ?? '')) return { error: 'Hesla se neshodují.' };

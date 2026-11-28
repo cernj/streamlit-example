@@ -13,6 +13,12 @@ export default async function SetupPage() {
       <h1 className="mb-1 text-2xl font-semibold tracking-tight">První spuštění</h1>
       <p className="mb-6 text-sm text-muted">Zvolte heslo, kterým se budete do fakturace přihlašovat. Poté vyplníte údaje o firmě.</p>
       <ActionForm action={setupAction} className="card space-y-4">
+        {process.env.SETUP_TOKEN ? (
+          <div>
+            <label className="label" htmlFor="setupToken">Instalační kód</label>
+            <input id="setupToken" name="setupToken" required autoComplete="off" className="input" />
+          </div>
+        ) : null}
         <div>
           <label className="label" htmlFor="password">Heslo (alespoň 10 znaků)</label>
           <input id="password" name="password" type="password" autoComplete="new-password" required minLength={10} className="input" />
